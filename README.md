@@ -73,7 +73,7 @@ Presents a consolidated view of financial and operational performance.
 - Year filter
 - Customer State filter
 
-![ShopNest Executive Overview](Dashboard/Executive_Overview.png)
+![ShopNest Executive Overview](Executive_Overview.png)
 
 ### 2. Performance Analysis
 
@@ -86,7 +86,7 @@ Explores delivery performance, product ratings and payment methods.
 - Top 10 Product Rating
 - Payment Method Analysis
 
-![ShopNest Performance Analysis](Dashboard/Performance_Analysis.png)
+![ShopNest Performance Analysis](Performance_Analysis.png)
 
 ### 3. Delivery Details – Drill-through Page
 
@@ -102,7 +102,7 @@ The page displays:
 - On-Time Orders
 - Delayed Orders
 
-![ShopNest Delivery Details](Dashboard/Delivery_Details.png)
+![ShopNest Delivery Details](Delivery_Details.png)
 
 ## KPI Definitions
 
@@ -137,9 +137,9 @@ The data preparation and modelling work included:
 
 The model view below shows the tables and their relationships in Power BI.
 
-![ShopNest Power BI Data Model](Documentation/Data_Model.png)
+![ShopNest Power BI Data Model](Data_Model.png)
 
-For more detail, see [Data Transformations](Documentation/Data_Transformations.md).
+For more detail, see [Data Transformations](Data_Transformations.md).
 
 ## DAX Measures
 
@@ -154,28 +154,28 @@ The key financial calculations include:
 
 The model also includes measures for Total Items Sold, On-Time Orders, Delayed Orders, Other Order Statuses, Average Product Rating, Product Review Count, Top 10 Product Flag and Bottom 10 Product Flag.
 
-See [DAX Measures](Documentation/DAX_Measures.md) for formulas and metric definitions.
+See [DAX Measures](DAX_Measures.md) for formulas and metric definitions.
 
 ## Repository Structure
+
+All project files are kept in the repository root, so no additional folders are required.
 
 ```text
 ShopNest-PowerBI-Analysis/
 ├── README.md
-├── Dashboard/
-│   ├── Executive_Overview.png
-│   ├── Performance_Analysis.png
-│   └── Delivery_Details.png
-└── Documentation/
-    ├── Data_Model.png
-    ├── DAX_Measures.md
-    └── Data_Transformations.md
+├── Executive_Overview.png
+├── Performance_Analysis.png
+├── Delivery_Details.png
+├── Data_Model.png
+├── DAX_Measures.md
+└── Data_Transformations.md
 ```
 
 ## How to View the Project
 
-1. Browse the dashboard screenshots in the `Dashboard` folder.
-2. Review the data model diagram in `Documentation`.
-3. Read the DAX and data transformation documentation.
+1. Browse the dashboard screenshots in the repository root.
+2. Review `Data_Model.png` for the Power BI relationships.
+3. Read `DAX_Measures.md` and `Data_Transformations.md` for technical details.
 4. If the Power BI `.pbix` file is shared separately, open it using Power BI Desktop to interact with the report.
 
 A live Power BI Service link is not included. The repository provides dashboard screenshots and supporting technical documentation.
