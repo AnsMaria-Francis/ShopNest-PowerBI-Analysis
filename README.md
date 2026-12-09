@@ -176,7 +176,6 @@ ShopNest-PowerBI-Analysis/
 1. Browse the dashboard screenshots in the repository root.
 2. Review `Data_Model.png` for the Power BI relationships.
 3. Read `DAX_Measures.md` and `Data_Transformations.md` for technical details.
-4. If the Power BI `.pbix` file is shared separately, open it using Power BI Desktop to interact with the report.
 
 A live Power BI Service link is not included. The repository provides dashboard screenshots and supporting technical documentation.
 
