@@ -1,119 +1,185 @@
-# ShopNest E-Commerce Sales & Operations Analysis | Power BI
+# ShopNest – Power BI Sales & Operations Analysis
 
 ## Project Overview
 
-ShopNest is an e-commerce analytics project focused on understanding sales performance, revenue trends, customer payment preferences, product ratings, and order fulfilment.
+ShopNest is an e-commerce sales and operations analysis project developed using Power BI. It brings together customer, order, product, payment, seller and review data to explore business performance across sales, product categories and order fulfilment.
 
-This project uses **Power BI** to transform raw e-commerce data into interactive dashboards that support business analysis and data-driven decision-making.
+The project demonstrates an end-to-end analytics workflow covering data preparation, data modelling, DAX calculations, interactive visualisation and drill-through reporting.
 
-## Business Objectives
+## Project Objectives
 
-- Analyse revenue and sales performance across years and states.
-- Identify the top-performing product categories.
-- Monitor on-time and delayed order fulfilment.
-- Evaluate monthly delivery trends and identify categories with higher delays.
-- Understand customer payment method preferences.
-- Identify the top 10 highest-rated and bottom 10 lowest-rated products.
-- Present key performance indicators through an executive dashboard.
+- Analyse sales and revenue trends across 2016–2018.
+- Compare sales performance across product categories and customer states.
+- Evaluate on-time and delayed order fulfilment.
+- Explore payment method distribution.
+- Analyse product ratings and customer reviews.
+- Enable order-level investigation through drill-through navigation.
 
-## Tools & Technologies
+## Tools and Technologies
 
-- **Power BI:** Interactive dashboards, data modelling, visualisation and reporting.
-- **Power Query:** Data preparation, transformation and integration.
-- **DAX:** Measures, KPIs, product-rating analysis and business calculations.
-- **Data modelling:** Relationships between customers, orders, products, order items, payments, reviews and supporting tables.
+| Tool | Purpose |
+|---|---|
+| Power BI Desktop | Data modelling, DAX and report development |
+| Power Query | Data preparation and integration |
+| DAX | Business measures and KPI calculations |
+| CSV / Excel | Source data |
 
-## Dashboard Pages
+## Dataset
+
+The project uses nine source datasets:
+
+1. Customers
+2. Orders
+3. Order_items
+4. Order_payments
+5. Products
+6. Reviews
+7. Sellers
+8. Geolocations
+9. Product Category Translation
+
+Two supporting tables were created in the Power BI model:
+
+- **Date** – a dedicated date dimension for time-based analysis.
+- **Custom Calcs** – a table used to organise DAX measures.
+
+The reporting period covers 2016–2018.
+
+## Dashboard Overview
+
+The report contains two main analytical pages and one drill-through page.
 
 ### 1. Executive Overview
 
-Provides a consolidated view of ShopNest's overall sales and operational performance.
+Presents a consolidated view of financial and operational performance.
 
-![ShopNest Executive Overview](<Shopnest - Exicutive Overview.png>)
+**Key Performance Indicators**
 
-**Key metrics displayed:**
-- Total Revenue: 16.01M
-- Total Sales: 13.59M
-- Total Orders: 99,441
-- Average Order Value: 159.33
-- On-Time Orders: 88,649
-- Delayed Orders: 7,827
-- Average Product Rating: 4.09
+| KPI | Reported value |
+|---|---:|
+| Total Order Value | $15,843,553.24 |
+| Total Revenue | $16,008,872.12 |
+| Total Orders | 99,441 |
+| Average Order Value | $159.33 |
+| On-Time Orders | 88,649 |
+| Delayed Orders | 7,827 |
+| Total Sales | $13,591,643.70 |
+| Other Order Statuses | 2,965 |
 
-**Key analyses:**
-- State-wise sales performance
-- Annual revenue trends
-- Top 10 product categories by sales
-- Interactive filtering by year and customer state
+**Visualisations and filters**
+- Sales Performance by State
+- Revenue Analysis by Year
+- Top 10 Product Categories by Sales
+- Year filter
+- Customer State filter
 
-### 2. Delivery Details & Order Fulfilment
+![ShopNest Executive Overview](Dashboard/Executive_Overview.png)
 
-Focuses on order-level delivery information and fulfilment performance.
+### 2. Performance Analysis
 
-![ShopNest Delivery Details](<Shopnest - Delivery Details.png>)
+Explores delivery performance, product ratings and payment methods.
 
-**Key analyses:**
-- Order-level delivery status
-- Actual versus expected delivery dates
-- Total, on-time and delayed order counts
-- Identification of delayed orders for further investigation
+**Visualisations**
+- Delayed Orders by Category
+- Monthly Delayed vs On-Time Orders
+- Bottom 10 Product Rating
+- Top 10 Product Rating
+- Payment Method Analysis
 
-### 3. Performance Analysis
+![ShopNest Performance Analysis](Dashboard/Performance_Analysis.png)
 
-Examines operational performance, delivery patterns, customer payment preferences and product ratings.
+### 3. Delivery Details – Drill-through Page
 
-![ShopNest Performance Analysis](<Shopnest - Performace Analysis.png>)
+The Delivery Details page is configured as a Power BI drill-through page. It allows users to navigate from a relevant data point in the main report to order-level delivery information while retaining the selected data context.
 
-**Key analyses:**
-- Delayed orders by product category
-- Monthly comparison of delayed and on-time orders
-- Top 10 highest-rated products
-- Bottom 10 lowest-rated products
-- Distribution of payment methods
+The page displays:
+- Order ID
+- Purchase Date
+- Actual Delivery Date
+- Expected Delivery Date
+- Delivery Status
+- Total Orders
+- On-Time Orders
+- Delayed Orders
 
-## Key Business Insights
+![ShopNest Delivery Details](Dashboard/Delivery_Details.png)
 
-- **Revenue growth:** Annual revenue increased from approximately 7.2M in 2017 to 8.7M in 2018.
-- **Order fulfilment:** The dashboard records 88,649 on-time orders and 7,827 delayed orders, highlighting the importance of monitoring delivery performance.
-- **Category-level delays:** Bed, bath and table; health and beauty; and sports and leisure appear among the categories with the highest delayed-order counts.
-- **Product categories:** Health and beauty and watches and gifts are among the leading categories by sales.
-- **Payment preferences:** Credit cards account for the largest share of recorded payment value.
-- **Product ratings:** Separate top 10 and bottom 10 analyses help identify highly rated products and products that may need further investigation.
+## KPI Definitions
 
-*Insights reflect the figures and rankings displayed in the dashboard and may change when filters are applied.*
+| KPI | Business definition |
+|---|---|
+| Total Order Value | Total Sales plus Total Freight. |
+| Total Revenue | Sum of payment values recorded in the Order_payments table. |
+| Total Orders | Count of orders included in the report. |
+| Average Order Value | Total Order Value divided by Total Orders. |
+| On-Time Orders | Orders classified as delivered on or before the expected delivery date. |
+| Delayed Orders | Orders classified as delivered after the expected delivery date. |
+| Total Sales | Sum of item prices in the Order_items table, excluding freight. |
+| Other Order Statuses | Orders outside the on-time and delayed delivery classifications. |
 
-## Technical Approach
+The Executive Overview reports 88,649 On-Time Orders, 7,827 Delayed Orders and 2,965 Other Order Statuses, which together account for 99,441 Total Orders.
 
-### Data Preparation & Modelling
-- Prepared and integrated the relevant e-commerce datasets.
-- Established relationships between the tables to support cross-functional analysis.
-- Created a date table to enable year-wise and month-wise analysis.
-- Configured data fields and measures for consistent reporting.
+**Data-quality consideration:** Eight records have an order status of `delivered` but no customer delivery date. These were treated as data-quality exceptions rather than highlighted as a separate business finding.
 
-### DAX & Business Calculations
+## Data Preparation and Modelling
 
-- **Total Revenue:** Calculated as the sum of `payment_value` from the `Order_Payments` table, representing the total recorded payment value.
-- **Total Sales:** Calculated as the sum of `price` from the `Order_Items` table, representing the total product sales value excluding freight charges.
-- Developed measures for total orders, average order value and average product rating.
-- Used actual and expected delivery dates to analyse on-time and delayed orders.
-- Implemented ranking logic to identify the top 10 highest-rated and bottom 10 lowest-rated products.
-- Analysed payment values by payment method to understand payment distribution.
+The data preparation and modelling work included:
 
-### Dashboard Design
-- Designed three complementary pages for executive reporting, delivery details and performance analysis.
-- Added interactive slicers and visual-level filtering.
-- Used KPI cards, bar charts, column charts, a map visual, a donut chart and a detailed order table.
+- Importing and working with the nine source datasets.
+- Merging the Product Category Translation table with Products to use translated product category names.
+- Creating a dedicated Date table for time-based reporting, with Date, Month, Month Year, Month Number and Quarter fields.
+- Creating a `Purchase Date` calculated column from `Orders[order_purchase_timestamp]` using `DATEVALUE` and relating it to `Date[Date]`.
+- Establishing relationships between the customer, order, review, product, order-item, payment and seller tables.
+- Correcting the Customers-to-Orders relationship to one-to-many.
+- Creating a Custom Calcs table to organise report measures.
 
-## Skills Demonstrated
+### Data Model
 
-Power BI | DAX | Power Query | Data Modelling | Data Cleaning | KPI Development | Business Intelligence | Data Visualisation | E-Commerce Analytics | Operational Analysis
+The model view below shows the tables and their relationships in Power BI.
 
-## Conclusion
+![ShopNest Power BI Data Model](Documentation/Data_Model.png)
 
-The ShopNest project demonstrates how Power BI can be used to analyse e-commerce sales, revenue, product performance, customer payment preferences and delivery operations. The interactive dashboards bring key business metrics together and help identify trends and areas requiring further investigation.
+For more detail, see [Data Transformations](Documentation/Data_Transformations.md).
 
----
+## DAX Measures
 
-**Project Type:** Data Analytics Capstone Project  
-**Domain:** E-Commerce | Sales & Operations Analytics  
-**Primary Tool:** Microsoft Power BI
+DAX measures support the report's financial, order, delivery and product-rating analysis.
+
+The key financial calculations include:
+
+- **Total Sales** – sum of item prices.
+- **Total Revenue** – sum of payment values.
+- **Total Order Value** – Total Sales plus Total Freight.
+- **Average Order Value** – Total Order Value divided by Total Orders.
+
+The model also includes measures for Total Items Sold, On-Time Orders, Delayed Orders, Other Order Statuses, Average Product Rating, Product Review Count, Top 10 Product Flag and Bottom 10 Product Flag.
+
+See [DAX Measures](Documentation/DAX_Measures.md) for formulas and metric definitions.
+
+## Repository Structure
+
+```text
+ShopNest-PowerBI-Analysis/
+├── README.md
+├── Dashboard/
+│   ├── Executive_Overview.png
+│   ├── Performance_Analysis.png
+│   └── Delivery_Details.png
+└── Documentation/
+    ├── Data_Model.png
+    ├── DAX_Measures.md
+    └── Data_Transformations.md
+```
+
+## How to View the Project
+
+1. Browse the dashboard screenshots in the `Dashboard` folder.
+2. Review the data model diagram in `Documentation`.
+3. Read the DAX and data transformation documentation.
+4. If the Power BI `.pbix` file is shared separately, open it using Power BI Desktop to interact with the report.
+
+A live Power BI Service link is not included. The repository provides dashboard screenshots and supporting technical documentation.
+
+## Project Contribution
+
+The project involved preparing and integrating the source datasets, developing the Power BI data model, creating DAX measures, designing interactive report pages, analysing business performance and implementing drill-through navigation for order-level delivery analysis.
